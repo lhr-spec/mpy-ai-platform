@@ -68,7 +68,7 @@ export function TopBar({
               name="global_model"
               value={selectedModelKey}
               onChange={(e) => onSelectModel(e.target.value)}
-              className="studio-select min-h-[34px] w-[168px] xl:w-[196px] rounded-full border-black/[0.1] bg-white/90 py-1 pl-3 pr-7 font-mono text-[12px] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+              className="studio-select min-h-[34px] w-[168px] xl:w-[196px] rounded-full border-black/[0.1] bg-white py-1 pl-3 pr-7 font-mono text-[12px] shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
             >
               {models.map((m) => {
                 const key = `${m.provider}::${m.model}`;
@@ -84,7 +84,7 @@ export function TopBar({
           </div>
 
           {/* Quota Progress Pill */}
-          <div className="hidden 2xl:flex flex-col w-32 shrink-0 rounded-[10px] border border-black/[0.07] bg-white/80 px-2.5 py-1">
+          <div className="hidden 2xl:flex flex-col w-32 shrink-0 rounded-[10px] border border-black/[0.07] bg-white px-2.5 py-1">
             <div className="flex items-center justify-between font-mono text-[10px] text-[#636366]">
               <span>配额</span>
               <span>
@@ -100,7 +100,7 @@ export function TopBar({
           </div>
 
           {/* User Identity Pill */}
-          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-black/[0.08] bg-white/90 py-1 pl-1.5 pr-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+          <div className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-black/[0.08] bg-white py-1 pl-1.5 pr-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
             <span
               className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold ${
                 user.role === 'B'
@@ -128,7 +128,7 @@ export function TopBar({
       </div>
 
       {/* Mobile Model Selector */}
-      <div className="flex items-center gap-2 border-t border-black/[0.05] bg-white/60 px-4 py-1.5 md:hidden">
+      <div className="flex items-center gap-2 border-t border-black/[0.05] bg-white px-4 py-1.5 md:hidden">
         <label
           htmlFor="global-model-select-mobile"
           className="text-[11px] font-medium text-[#636366] whitespace-nowrap"

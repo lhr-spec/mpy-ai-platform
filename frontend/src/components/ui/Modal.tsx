@@ -86,10 +86,11 @@ export function Modal({
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      className={`${SIZE_CLASSES[size]} rounded-[20px] border border-black/[0.09] bg-white/95 text-ink shadow-apple-lg backdrop-blur-xl overflow-hidden`}
+      style={{ backgroundColor: '#ffffff' }}
+      className={`${SIZE_CLASSES[size]} rounded-[20px] border border-black/[0.09] bg-white text-ink shadow-apple-lg overflow-hidden`}
     >
-      <div className="flex max-h-[88vh] flex-col">
-        <div className="flex items-start justify-between gap-4 border-b border-black/[0.06] bg-[#fbfbfd]/90 px-6 py-4">
+      <div className="relative z-10 flex max-h-[88vh] flex-col bg-white" style={{ backgroundColor: '#ffffff' }}>
+        <div className="flex items-start justify-between gap-4 border-b border-black/[0.06] bg-[#fbfbfd] px-6 py-4">
           <div className="min-w-0">
             <h1 id={titleId} className="text-[16px] font-semibold tracking-[-0.02em] text-ink truncate">
               {title}
@@ -108,10 +109,10 @@ export function Modal({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-5">{children}</div>
+        <div className="flex-1 overflow-y-auto bg-white px-6 py-5" style={{ backgroundColor: '#ffffff' }}>{children}</div>
 
         {footer && (
-          <div className="flex items-center justify-end gap-2.5 border-t border-black/[0.06] bg-[#fbfbfd]/90 px-6 py-3.5">
+          <div className="flex items-center justify-end gap-2.5 border-t border-black/[0.06] bg-[#fbfbfd] px-6 py-3.5">
             {footer}
           </div>
         )}

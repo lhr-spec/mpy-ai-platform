@@ -19,8 +19,8 @@ export function ErrorBanner({ error, onDismiss, action, className = '' }: ErrorB
 
   const isWarn = status === 429 || status === 502;
   const statusTone = isWarn
-    ? 'border-[#b25000]/22 bg-[#ff9500]/[0.08] text-[#5e2c00]'
-    : 'border-[#d70015]/20 bg-[#ff3b30]/[0.065] text-[#6e000b]';
+    ? 'border-[#f0c78a] bg-[#fff8ec] text-[#5e2c00]'
+    : 'border-[#f3c2c0] bg-[#fff5f5] text-[#6e000b]';
 
   return (
     <div
@@ -42,7 +42,7 @@ export function ErrorBanner({ error, onDismiss, action, className = '' }: ErrorB
                 HTTP {status}
               </span>
             )}
-            <span className="inline-flex items-center rounded-full border border-black/[0.08] bg-white/85 px-2 py-0.5 font-mono text-[10.5px] font-medium text-ink">
+            <span className="inline-flex items-center rounded-full border border-black/[0.08] bg-white px-2 py-0.5 font-mono text-[10.5px] font-medium text-ink">
               {code}
             </span>
             <span className="font-medium break-words">{message}</span>
@@ -52,12 +52,12 @@ export function ErrorBanner({ error, onDismiss, action, className = '' }: ErrorB
               {details.map((item, idx) => (
                 <li key={idx} className="break-words">
                   {item.path && (
-                    <code className="mr-1 rounded bg-white/85 px-1.5 py-0.5 font-mono text-[11px] text-ink">
+                    <code className="mr-1 rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-ink">
                       {item.path}
                     </code>
                   )}
                   {item.node_id && (
-                    <code className="mr-1 rounded bg-white/85 px-1.5 py-0.5 font-mono text-[11px] text-ink">
+                    <code className="mr-1 rounded bg-white px-1.5 py-0.5 font-mono text-[11px] text-ink">
                       节点:{item.node_id}
                     </code>
                   )}

@@ -61,7 +61,7 @@ export function LoginScreen({ onSuccess, sessionNotice }: LoginScreenProps) {
     <main className="studio-grid-bg flex min-h-screen flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-[432px] space-y-5">
         {/* Main Cupertino Sign-In Sheet */}
-        <section className="rounded-[24px] border border-black/[0.08] bg-white/95 p-8 shadow-apple-lg backdrop-blur-xl">
+        <section className="rounded-[24px] border border-black/[0.08] bg-white p-8 shadow-apple-lg">
           <div className="flex flex-col items-center text-center">
             <div
               className="flex h-14 w-14 items-center justify-center rounded-[16px] bg-gradient-to-b from-[#2c2c2e] to-[#141416] text-white shadow-md"

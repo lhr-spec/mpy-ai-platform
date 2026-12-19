@@ -251,7 +251,7 @@ function AdminConsoleB({
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className={!u.active ? 'opacity-65 bg-slate-50/50' : ''}>
+                <tr key={u.id} className={!u.active ? 'opacity-65 bg-[#f8f9fb]' : ''}>
                   <th scope="row" className="sticky-col font-mono whitespace-nowrap">
                     <div>{u.username}</div>
                     <div className="text-[10px] font-normal text-slate-400">
@@ -772,7 +772,7 @@ function PermissionSelfTestA({ user }: { user: UserDTO }) {
             onChange={(e) => setFirstDocId(e.target.value)}
             className="studio-input h-8 w-64 py-0 font-mono text-xs"
           />
-          <span className="rounded border border-rose-200 bg-white/80 px-2 py-0.5 font-mono text-[11px] text-slate-700">
+          <span className="rounded border border-rose-200 bg-white px-2 py-0.5 font-mono text-[11px] text-slate-700">
             can_download: {String(user.can_download)}
           </span>
         </div>

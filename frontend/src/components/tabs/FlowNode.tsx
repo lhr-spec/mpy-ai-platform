@@ -85,7 +85,7 @@ export function FlowNode({ data, selected }: NodeProps<StudioFlowNode>) {
 
   return (
     <div
-      className={`min-w-[212px] max-w-[252px] rounded-[16px] bg-white/95 text-ink backdrop-blur-md transition-all duration-150 ${
+      className={`min-w-[212px] max-w-[252px] rounded-[16px] bg-white text-ink transition-all duration-150 ${
         data.hasError
           ? 'border border-[#d70015] ring-2 ring-[#d70015]/25 shadow-[0_6px_20px_-6px_rgba(215,0,21,0.22)]'
           : selected

@@ -445,7 +445,7 @@ export function QuizTab({ onFlowCreated }: QuizTabProps) {
       {/* Sub-mode Tablist */}
       {detail && (
         <div className="rounded-lg border border-line bg-surface shadow-sm overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-slate-50/70 px-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-[#f8f9fb] px-4">
             <div role="tablist" aria-label="问卷中心视图模式" className="studio-tablist">
               <button
                 type="button"
@@ -506,7 +506,7 @@ export function QuizTab({ onFlowCreated }: QuizTabProps) {
                     return (
                       <div
                         key={q.id}
-                        className="rounded-lg border border-line bg-slate-50/40 p-4 space-y-2"
+                        className="rounded-lg border border-line bg-[#f8f9fb] p-4 space-y-2"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <label
@@ -707,7 +707,7 @@ export function QuizTab({ onFlowCreated }: QuizTabProps) {
             <div role="tabpanel" aria-labelledby="quiz-tab-editor" className="p-5 space-y-4">
               {draftSchema && (
                 <>
-                  <div className="grid gap-3 rounded-lg border border-line bg-slate-50/70 p-3.5 md:grid-cols-4">
+                  <div className="grid gap-3 rounded-lg border border-line bg-[#f8f9fb] p-3.5 md:grid-cols-4">
                     <div className="space-y-1 md:col-span-2">
                       <label htmlFor="ed-title" className="block text-xs font-medium text-slate-700">
                         模板标题
@@ -776,7 +776,7 @@ export function QuizTab({ onFlowCreated }: QuizTabProps) {
                         <ul className="mt-1.5 list-disc pl-5 space-y-0.5">
                           {valResult.errors.map((er, i) => (
                             <li key={i}>
-                              <code className="mr-1 rounded bg-white/80 px-1 py-0.5 font-mono text-[11px]">
+                              <code className="mr-1 rounded bg-white px-1 py-0.5 font-mono text-[11px]">
                                 {er.path}
                               </code>
                               {er.message}

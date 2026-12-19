@@ -64,10 +64,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       >
         {items.map((t) => {
           const styles: Record<ToastKind, string> = {
-            success: 'border-black/[0.08] bg-white/92 text-ink',
-            error: 'border-[#d70015]/20 bg-white/95 text-ink',
-            warning: 'border-[#b25000]/20 bg-white/95 text-ink',
-            info: 'border-black/[0.08] bg-white/92 text-ink',
+            success: 'border-black/[0.09] bg-white text-ink',
+            error: 'border-[#f3c2c0] bg-white text-ink',
+            warning: 'border-[#f0c78a] bg-white text-ink',
+            info: 'border-black/[0.09] bg-white text-ink',
           };
           const Icon =
             t.kind === 'success'
@@ -89,7 +89,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <div
               key={t.id}
               role="status"
-              className={`pointer-events-auto flex items-start gap-3 rounded-[16px] border px-4 py-3 shadow-apple-lg backdrop-blur-xl ${styles[t.kind]}`}
+              className={`pointer-events-auto flex items-start gap-3 rounded-[16px] border px-4 py-3 shadow-apple-lg ${styles[t.kind]}`}
             >
               <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${iconColor}`} />
               <div className="min-w-0 flex-1">

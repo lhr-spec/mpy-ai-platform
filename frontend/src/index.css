@@ -95,19 +95,11 @@ dialog:modal {
   overscroll-behavior: contain;
   border: 0;
   padding: 0;
-  background: transparent;
+  background: #ffffff;
+  color: var(--apple-ink);
+  opacity: 1;
   max-width: min(92vw, 960px);
   max-height: 90vh;
-  transition:
-    opacity 180ms var(--apple-ease),
-    transform 220ms var(--apple-ease);
-}
-
-@starting-style {
-  dialog[open]:modal {
-    opacity: 0;
-    transform: translateY(8px) scale(0.985);
-  }
 }
 
 dialog:not([open]) {
@@ -115,9 +107,7 @@ dialog:not([open]) {
 }
 
 dialog::backdrop {
-  background: rgba(29, 29, 31, 0.34);
-  backdrop-filter: saturate(140%) blur(8px);
-  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  background: rgba(15, 23, 42, 0.38);
   overflow: hidden;
   overscroll-behavior: contain;
 }
@@ -130,11 +120,9 @@ dialog::backdrop {
     linear-gradient(to bottom var(--in-oklab), #fbfbfd 0%, #f5f5f7 55%, #efeff4 100%);
 }
 
-/* macOS Frosted Vibrancy Chrome */
+/* Solid crisp white top bar */
 .apple-vibrancy {
-  background-color: rgba(255, 255, 255, 0.78);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  background-color: #ffffff;
 }
 
 /* Apple Segmented Control Navigation */
@@ -255,21 +243,23 @@ dialog::backdrop {
 }
 
 /* Apple HIG Form Controls */
-.studio-input,
-.studio-select,
-.studio-textarea {
-  width: 100%;
-  border: 1px solid rgba(0, 0, 0, 0.14);
-  border-radius: 0.625rem;
-  background: #ffffff;
-  color: var(--apple-ink);
-  font-size: 0.875rem;
-  line-height: 1.35;
-  padding: 0.5rem 0.75rem;
-  transition:
-    border-color 150ms var(--apple-ease),
-    box-shadow 150ms var(--apple-ease),
-    background-color 150ms var(--apple-ease);
+@layer components {
+  .studio-input,
+  .studio-select,
+  .studio-textarea {
+    width: 100%;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 0.625rem;
+    background: #ffffff;
+    color: var(--apple-ink);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    padding: 0.5rem 0.75rem;
+    transition:
+      border-color 150ms var(--apple-ease),
+      box-shadow 150ms var(--apple-ease),
+      background-color 150ms var(--apple-ease);
+  }
 }
 
 .studio-input::placeholder,
@@ -420,9 +410,7 @@ dialog::backdrop {
 }
 
 .react-flow__controls {
-  background: rgba(255, 255, 255, 0.86) !important;
-  backdrop-filter: saturate(180%) blur(16px);
-  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  background: #ffffff !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   border-radius: 0.75rem !important;
@@ -440,8 +428,7 @@ dialog::backdrop {
 }
 
 .react-flow__minimap {
-  background: rgba(255, 255, 255, 0.86) !important;
-  backdrop-filter: saturate(180%) blur(16px);
+  background: #ffffff !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   border-radius: 0.75rem !important;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07) !important;

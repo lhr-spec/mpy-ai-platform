@@ -1014,7 +1014,7 @@ export function FlowCodeTab({
                     pushToast('info', '已复制完整 snapshot_hash', flow.snapshot_hash);
                   }
                 }}
-                className="inline-flex items-center gap-1 rounded-full border border-[#248a3d]/25 bg-white/90 px-2.5 py-0.5 font-mono text-[11px] text-[#1d7533] transition-colors hover:bg-white"
+                className="inline-flex items-center gap-1 rounded-full border border-[#248a3d]/25 bg-white px-2.5 py-0.5 font-mono text-[11px] text-[#1d7533] transition-colors hover:bg-[#f2fbf4]"
                 title={flow.snapshot_hash || ''}
               >
                 hash: {shortHash(flow.snapshot_hash, 12)}
@@ -1175,7 +1175,7 @@ export function FlowCodeTab({
 
           {/* Right: Inspector / Code & Validation / Device Queue */}
           <div className="flex h-[640px] lg:col-span-4 flex-col rounded-lg border border-line bg-surface shadow-sm overflow-hidden">
-            <div className="border-b border-line bg-slate-50/80 px-2">
+            <div className="border-b border-line bg-[#f8f9fb] px-2">
               <div role="tablist" aria-label="流程图右侧工具栏" className="studio-tablist">
                 <button
                   type="button"
@@ -1223,7 +1223,7 @@ export function FlowCodeTab({
             </div>
 
             {/* Quick persistent Generate button bar above panels when on inspector? Better inside Code panel & quick action */}
-            <div className="flex flex-wrap items-center gap-1.5 border-b border-line bg-slate-50/40 px-3 py-2">
+            <div className="flex flex-wrap items-center gap-1.5 border-b border-line bg-[#f8f9fb] px-3 py-2">
               <button
                 type="button"
                 disabled={generating}
@@ -1615,7 +1615,7 @@ export function FlowCodeTab({
                   {activeCode ? (
                     <>
                       {/* Validation Report Card */}
-                      <div className="rounded-md border border-line bg-slate-50/80 p-2.5 space-y-2 text-[11px]">
+                      <div className="rounded-md border border-line bg-[#f8f9fb] p-2.5 space-y-2 text-[11px]">
                         <div className="flex flex-wrap items-center gap-1.5">
                           <span
                             className={`rounded border px-1.5 py-0.5 font-semibold ${

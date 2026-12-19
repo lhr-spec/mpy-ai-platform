@@ -157,7 +157,7 @@ export function ChatRagTab({ user, selectedModel, onQuotaRefresh }: ChatRagTabPr
                     }
                   }}
                   placeholder="输入关键词，例如：GPIO4 温湿度、BH1750 I2C、冷链看门狗..."
-                  className="studio-input pl-9"
+                  className="studio-input pl-10"
                 />
               </div>
 
@@ -379,7 +379,7 @@ export function ChatRagTab({ user, selectedModel, onQuotaRefresh }: ChatRagTabPr
                         )}
                       </div>
 
-                      <div className="mt-2.5 rounded-md border border-line bg-slate-50/70 p-3 text-xs leading-relaxed text-slate-700 whitespace-pre-wrap break-words font-mono">
+                      <div className="mt-2.5 rounded-md border border-line bg-[#f8f9fb] p-3 text-xs leading-relaxed text-slate-700 whitespace-pre-wrap break-words font-mono">
                         {isExpanded && hasFullContent ? c.content : c.snippet}
                       </div>
 
