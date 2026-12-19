@@ -1,0 +1,31 @@
+{
+  "title": "RP2040 Raspberry Pi Pico 硬件知识包",
+  "board": "RP2040",
+  "firmware": "MicroPython 1.23",
+  "version_label": "1.0.0",
+  "summary": "Raspberry Pi Pico (RP2040) 双核 Cortex-M0+ 开发板引脚分配与 MicroPython 常用驱动说明。",
+  "notes": [
+    "推荐通用数字/DHT22 传感器引脚：GP2–GP7、GP10–GP16。",
+    "I2C0 默认引脚：SDA=GP8，SCL=GP9，支持连接 BH1750、BME280 等传感器。",
+    "ADC 模拟采样仅支持 GP26、GP27、GP28（12 位精度）。",
+    "GP23 (SMPS)、GP24 (VBUS)、GP29 (VSYS) 为板载电路占用，禁止直接驱动外部执行器。",
+    "GP25 为板载指示 LED，可用于心跳闪烁告警。"
+  ],
+  "pinmap": {
+    "board": "RP2040",
+    "model": "Raspberry Pi Pico",
+    "valid_gpios": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],
+    "forbidden_gpios": {
+      "23": "SMPS 电源模式控制占用",
+      "24": "VBUS 检测占用",
+      "29": "VSYS 电压采样占用"
+    },
+    "warning_gpios": {
+      "25": "板载 LED 占用，复用可能影响状态指示"
+    },
+    "adc_gpios": [26,27,28],
+    "i2c_default": {"sda": 8, "scl": 9},
+    "recommended_gpios": [2,3,4,5,6,7,10,11,12,13,14,15,16],
+    "max_loop_ms": 60000
+  }
+}

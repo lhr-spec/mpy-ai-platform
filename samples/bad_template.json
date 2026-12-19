@@ -1,0 +1,40 @@
+{
+  "title": "错误示例问卷（预期触发 422）",
+  "questions": [
+    {
+      "id": "q1",
+      "key": "board",
+      "label": "板卡型号",
+      "type": "single_select",
+      "required": true,
+      "options": []
+    },
+    {
+      "id": "q2",
+      "key": "sensor",
+      "label": "非法题型字段",
+      "type": "dropdown_invalid",
+      "required": true
+    },
+    {
+      "id": "q3",
+      "key": "interval",
+      "label": "越界默认值",
+      "type": "number",
+      "min": 1000,
+      "max": 500,
+      "default": 200
+    },
+    {
+      "id": "q4",
+      "key": "dangling",
+      "label": "悬空条件跳转",
+      "type": "text",
+      "visible_when": {
+        "key": "non_existent_key",
+        "op": "contains",
+        "value": "x"
+      }
+    }
+  ]
+}

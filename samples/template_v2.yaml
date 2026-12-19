@@ -1,0 +1,89 @@
+title: 智慧农业大棚控制器问卷（YAML版）
+version_label: v2.0-yaml
+questions:
+  - id: q1
+    key: board
+    label: 目标控制板卡
+    type: single_select
+    required: true
+    options:
+      - ESP32-S3
+      - RP2040
+  - id: q2
+    key: peripherals
+    label: 选配传感器与执行机构
+    type: multi_select
+    required: true
+    options:
+      - value: dht22
+        label: DHT22 温湿度探头
+        kind: sensor
+        bus: gpio
+      - value: bh1750
+        label: BH1750 光照强度(I2C)
+        kind: sensor
+        bus: i2c
+      - value: relay
+        label: 大棚排风继电器
+        kind: actuator
+        bus: gpio
+      - value: buzzer
+        label: 声光报警蜂鸣器(PWM)
+        kind: actuator
+        bus: pwm
+  - id: q3
+    key: sensor_pin
+    label: 温湿度主传感器引脚
+    type: text
+    required: true
+    default: GPIO4
+  - id: q4
+    key: actuator_pin
+    label: 排风扇继电器引脚
+    type: text
+    required: true
+    default: GPIO5
+  - id: q5
+    key: interval_ms
+    label: 采集周期 (ms)
+    type: number
+    required: true
+    min: 500
+    max: 60000
+    default: 1500
+  - id: q6
+    key: control_goal
+    label: 温控逻辑与迟滞区间
+    type: text
+    required: true
+    default: 温度 > 32 开启排风扇，<= 27 关闭
+  - id: q7
+    key: error_policy
+    label: 传感器断连保护策略
+    type: single_select
+    required: true
+    options:
+      - value: retry_3_then_safe_off
+        label: 重试 3 次后安全关断
+      - value: immediate_safe_off
+        label: 立即安全关断
+      - value: keep_last_state_and_alarm
+        label: 保持状态并告警
+  - id: q8
+    key: buzzer_freq
+    label: 蜂鸣器频率 (Hz)
+    type: number
+    required: false
+    min: 200
+    max: 4000
+    default: 2400
+    visible_when:
+      key: peripherals
+      op: contains
+      value: buzzer
+  - id: q9
+    key: site_note
+    label: 部署点位备注（可选）
+    type: text
+    required: false
+    default: A区3号大棚

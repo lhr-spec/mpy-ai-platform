@@ -1,0 +1,18 @@
+services:
+  mpy-ai-platform:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mpy-ai-platform:latest
+    container_name: mpy-ai-platform
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - DATA_DIR=/app/data
+      - APP_PORT=8000
+    volumes:
+      - ./data:/app/data

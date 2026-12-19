@@ -1,0 +1,462 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --apple-ground: #f5f5f7;
+  --apple-surface: #ffffff;
+  --apple-elevated: rgba(255, 255, 255, 0.82);
+  --apple-ink: #1d1d1f;
+  --apple-secondary: #636366;
+  --apple-line: rgba(0, 0, 0, 0.085);
+  --apple-hairline: rgba(0, 0, 0, 0.055);
+  --apple-blue: #0071e3;
+  --apple-blue-hover: #0062c4;
+  --apple-green: #248a3d;
+  --apple-amber: #b25000;
+  --apple-red: #d70015;
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--apple-ground);
+    color: var(--apple-ink);
+    line-height: 1.5;
+    letter-spacing: -0.008em;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    caret-color: var(--apple-blue);
+  }
+
+  ::selection {
+    background-color: rgba(0, 113, 227, 0.16);
+    color: var(--apple-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  th {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--apple-blue);
+    outline-offset: 2px;
+  }
+
+  /* Subtle macOS-style scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.18);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(0, 0, 0, 0.32);
+  }
+}
+
+.tabular-nums,
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> macOS sheet modal */
+dialog:modal {
+  overscroll-behavior: contain;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(92vw, 960px);
+  max-height: 90vh;
+  transition:
+    opacity 180ms var(--apple-ease),
+    transform 220ms var(--apple-ease);
+}
+
+@starting-style {
+  dialog[open]:modal {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+}
+
+dialog:not([open]) {
+  display: none;
+}
+
+dialog::backdrop {
+  background: rgba(29, 29, 31, 0.34);
+  backdrop-filter: saturate(140%) blur(8px);
+  -webkit-backdrop-filter: saturate(140%) blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Serene Cupertino ambient surface for Sign-In sheet (no grid-paper noise) */
+.studio-grid-bg {
+  background-color: var(--apple-ground);
+  background-image:
+    radial-gradient(60% 45% at 50% 0%, rgba(0, 113, 227, 0.065), transparent 70%),
+    linear-gradient(to bottom var(--in-oklab), #fbfbfd 0%, #f5f5f7 55%, #efeff4 100%);
+}
+
+/* macOS Frosted Vibrancy Chrome */
+.apple-vibrancy {
+  background-color: rgba(255, 255, 255, 0.78);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Apple Segmented Control Navigation */
+.studio-tablist {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  background: rgba(118, 118, 128, 0.1);
+}
+
+.studio-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.studio-tab {
+  position: relative;
+  flex: none;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  border-radius: 0.5625rem;
+  color: #48484a;
+  transition:
+    background-color 180ms var(--apple-ease),
+    color 180ms var(--apple-ease),
+    box-shadow 180ms var(--apple-ease);
+}
+
+.studio-tab:hover:not([aria-selected='true']) {
+  color: var(--apple-ink);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.studio-tab[aria-selected='true'] {
+  background: #ffffff;
+  color: var(--apple-ink);
+  font-weight: 600;
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.09),
+    0 0.5px 1px rgba(0, 0, 0, 0.05);
+}
+
+/* Unified Apple Card Elevation across all tabs */
+.bg-surface.border.border-line {
+  border-color: var(--apple-line);
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 6px 20px -8px rgba(0, 0, 0, 0.05);
+}
+
+/* Responsive Apple-grade Data Tables */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--apple-line);
+  border-radius: 0.875rem;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.025);
+}
+
+.studio-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #fbfbfd;
+  color: #636366;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-align: left;
+  padding: 0.6875rem 0.875rem;
+  border-bottom: 1px solid var(--apple-line);
+  white-space: nowrap;
+}
+
+.studio-table tbody td,
+.studio-table tbody th {
+  padding: 0.7rem 0.875rem;
+  border-bottom: 1px solid var(--apple-hairline);
+  vertical-align: middle;
+}
+
+.studio-table tbody th {
+  font-weight: 600;
+  color: var(--apple-ink);
+  text-align: left;
+  background: #ffffff;
+}
+
+.studio-table tbody tr:last-child td,
+.studio-table tbody tr:last-child th {
+  border-bottom: 0;
+}
+
+.studio-table tbody tr:hover td,
+.studio-table tbody tr:hover th {
+  background: #f8f8fa;
+}
+
+.studio-table tbody th.sticky-col {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+/* Apple HIG Form Controls */
+.studio-input,
+.studio-select,
+.studio-textarea {
+  width: 100%;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: 0.625rem;
+  background: #ffffff;
+  color: var(--apple-ink);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  padding: 0.5rem 0.75rem;
+  transition:
+    border-color 150ms var(--apple-ease),
+    box-shadow 150ms var(--apple-ease),
+    background-color 150ms var(--apple-ease);
+}
+
+.studio-input::placeholder,
+.studio-textarea::placeholder {
+  color: #86868b;
+}
+
+.studio-input:hover:not(:disabled),
+.studio-select:hover:not(:disabled),
+.studio-textarea:hover:not(:disabled) {
+  border-color: rgba(0, 0, 0, 0.24);
+}
+
+.studio-input:focus-visible,
+.studio-select:focus-visible,
+.studio-textarea:focus-visible {
+  outline: none;
+  border-color: var(--apple-blue);
+  box-shadow: 0 0 0 3.5px rgba(0, 113, 227, 0.18);
+}
+
+.studio-input:user-invalid,
+.studio-select:user-invalid,
+.studio-textarea:user-invalid {
+  border-color: var(--apple-red);
+}
+
+/* Apple Tactile Buttons */
+.studio-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  line-height: 1.25;
+  padding: 0.48rem 0.875rem;
+  white-space: nowrap;
+  transition:
+    background-color 150ms var(--apple-ease),
+    border-color 150ms var(--apple-ease),
+    color 150ms var(--apple-ease),
+    box-shadow 150ms var(--apple-ease),
+    transform 120ms var(--apple-ease);
+  cursor: pointer;
+}
+
+.studio-btn:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.studio-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.studio-btn-primary {
+  background: var(--apple-blue);
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(0, 113, 227, 0.24);
+}
+.studio-btn-primary:hover:not(:disabled) {
+  background: var(--apple-blue-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 2px 6px rgba(0, 113, 227, 0.28);
+}
+
+.studio-btn-secondary {
+  background: #ffffff;
+  color: var(--apple-ink);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.studio-btn-secondary:hover:not(:disabled) {
+  background: #f5f5f7;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+.studio-btn-emerald {
+  background: #248a3d;
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(36, 138, 61, 0.24);
+}
+.studio-btn-emerald:hover:not(:disabled) {
+  background: #1d7533;
+}
+
+.studio-btn-amber {
+  background: rgba(255, 149, 0, 0.11);
+  color: #9a4500;
+  border: 1px solid rgba(178, 80, 0, 0.22);
+}
+.studio-btn-amber:hover:not(:disabled) {
+  background: rgba(255, 149, 0, 0.18);
+}
+
+.studio-btn-danger {
+  background: rgba(255, 59, 48, 0.08);
+  color: #c20013;
+  border: 1px solid rgba(215, 0, 21, 0.2);
+}
+.studio-btn-danger:hover:not(:disabled) {
+  background: rgba(255, 59, 48, 0.15);
+}
+
+.studio-btn-danger-solid {
+  background: var(--apple-red);
+  color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(215, 0, 21, 0.24);
+}
+.studio-btn-danger-solid:hover:not(:disabled) {
+  background: #b80012;
+}
+
+/* Xcode / Reality Composer Pro ReactFlow Canvas Polish */
+.react-flow__pane {
+  background-color: #fbfbfd;
+}
+
+.react-flow__node.selected {
+  outline: none;
+}
+
+.react-flow__edge-path {
+  stroke: #aeaeb2;
+  stroke-width: 1.75;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: var(--apple-blue);
+  stroke-width: 2.25;
+}
+
+.react-flow__edge-text {
+  font-size: 11px;
+  font-weight: 500;
+  fill: #48484a;
+}
+
+.react-flow__controls {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(16px);
+  -webkit-backdrop-filter: saturate(180%) blur(16px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+  fill: #1d1d1f !important;
+}
+
+.react-flow__controls-button:hover {
+  background: rgba(0, 0, 0, 0.04) !important;
+}
+
+.react-flow__minimap {
+  background: rgba(255, 255, 255, 0.86) !important;
+  backdrop-filter: saturate(180%) blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07) !important;
+  overflow: hidden;
+}
+
+/* Forced Colors (High Contrast) Accessibility Fallback */
+@media (forced-colors: active) {
+  .studio-tab[aria-selected='true'] {
+    outline: 2px solid Highlight;
+  }
+  .studio-btn,
+  .studio-input,
+  .studio-select,
+  .studio-textarea {
+    border: 1px solid ButtonText;
+  }
+}

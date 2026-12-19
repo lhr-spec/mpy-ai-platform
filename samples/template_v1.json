@@ -1,0 +1,84 @@
+{
+  "title": "MicroPython 设备控制采集问卷",
+  "version_label": "v1.0",
+  "questions": [
+    {
+      "id": "q1",
+      "key": "board",
+      "label": "目标硬件板卡",
+      "type": "single_select",
+      "required": true,
+      "options": ["ESP32-S3", "RP2040"]
+    },
+    {
+      "id": "q2",
+      "key": "peripherals",
+      "label": "挂载传感器与执行器",
+      "type": "multi_select",
+      "required": true,
+      "options": [
+        {"value": "dht22", "label": "DHT22 温湿度", "kind": "sensor", "bus": "gpio"},
+        {"value": "bh1750", "label": "BH1750 光照(I2C)", "kind": "sensor", "bus": "i2c"},
+        {"value": "relay", "label": "继电器排风扇", "kind": "actuator", "bus": "gpio"},
+        {"value": "buzzer", "label": "PWM 报警蜂鸣器", "kind": "actuator", "bus": "pwm"}
+      ]
+    },
+    {
+      "id": "q3",
+      "key": "sensor_pin",
+      "label": "主传感器数据引脚（如 GPIO4）",
+      "type": "text",
+      "required": true,
+      "default": "GPIO4"
+    },
+    {
+      "id": "q4",
+      "key": "actuator_pin",
+      "label": "主执行器控制引脚（如 GPIO5）",
+      "type": "text",
+      "required": true,
+      "default": "GPIO5"
+    },
+    {
+      "id": "q5",
+      "key": "interval_ms",
+      "label": "采样周期（毫秒）",
+      "type": "number",
+      "required": true,
+      "min": 100,
+      "max": 60000,
+      "default": 1000
+    },
+    {
+      "id": "q6",
+      "key": "control_goal",
+      "label": "控制目标与阈值",
+      "type": "text",
+      "required": true,
+      "default": "温度 > 30 开启排风扇，<= 28 关闭"
+    },
+    {
+      "id": "q7",
+      "key": "error_policy",
+      "label": "传感器异常/超时处理策略",
+      "type": "single_select",
+      "required": true,
+      "options": [
+        {"value": "retry_3_then_safe_off", "label": "重试 3 次后安全关断"},
+        {"value": "immediate_safe_off", "label": "立即安全关断"},
+        {"value": "keep_last_state_and_alarm", "label": "保持上次状态并报警"}
+      ]
+    },
+    {
+      "id": "q8",
+      "key": "buzzer_freq",
+      "label": "蜂鸣器报警频率（Hz）",
+      "type": "number",
+      "required": false,
+      "min": 100,
+      "max": 5000,
+      "default": 2000,
+      "visible_when": {"key": "peripherals", "op": "contains", "value": "buzzer"}
+    }
+  ]
+}
